@@ -59,7 +59,7 @@ export default function ExamSystem() {
 
     try {
 
-      const response = await fetch("http://localhost:3000/api/generate-exam", {
+      const response = await fetch("https://atqen-api.onrender.com/api/generate-exam", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
