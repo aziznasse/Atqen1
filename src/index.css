@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #ff0000;
+  --color-brand-light: #eff6ff;
+  --color-brand-dark: #3f0000;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    @apply antialiased text-slate-900 bg-slate-50;
+  }
+}
+
+.markdown-body h1 { @apply text-2xl font-bold mb-4; }
+.markdown-body h2 { @apply text-xl font-semibold mb-3; }
+.markdown-body p { @apply mb-2; }
+.markdown-body ul { @apply list-disc list-inside mb-2; }

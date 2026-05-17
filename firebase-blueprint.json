@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Student or Admin profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "gradeId": { "type": "string" },
+        "points": { "type": "number" },
+        "streakCount": { "type": "number" },
+        "lastStudyDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Educational levels (e.g., 9th Grade, 12th Grade)",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" }
+      },
+      "required": ["nameAr"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subjects within a grade",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "gradeId": { "type": "string" },
+        "icon": { "type": "string" }
+      },
+      "required": ["nameAr", "gradeId"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "A single lesson with a video",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "youtubeId": { "type": "string" },
+        "gradeId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "order": { "type": "number" },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["title", "youtubeId", "subjectId"]
+    },
+    "StudyPlan": {
+      "title": "Study Plan",
+      "description": "AI-generated study schedule for a student",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "startDate": { "type": "string", "format": "date" },
+        "endDate": { "type": "string", "format": "date" },
+        "dailyHours": { "type": "number" },
+        "blackoutDates": { "type": "array", "items": { "type": "string" } },
+        "selectedSubjects": { "type": "array", "items": { "type": "string" } },
+        "schedule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dayLabel": { "type": "string" },
+              "date": { "type": "string" },
+              "tasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "subject": { "type": "string" },
+                    "topic": { "type": "string" },
+                    "duration": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "startDate", "endDate", "schedule"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "A quiz for a specific lesson",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswerIndex": { "type": "number" }
+            }
+          }
+        },
+        "generatedByAI": { "type": "boolean" }
+      },
+      "required": ["lessonId", "questions"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Tracks student progress in a subject",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "progress": { "type": "number" },
+        "completedLessons": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "subjectId"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Full subject or grade exam",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "gradeId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "questions": { "type": "array", "items": { "$ref": "ExamQuestion" } }
+      },
+      "required": ["title", "gradeId", "durationMinutes"]
+    },
+    "ReferenceMaterial": {
+      "title": "Reference Material",
+      "description": "Educational content for AI background information",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["processing", "ready", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subjectId", "fileUrl"]
+    },
+    "ExamArchive": {
+      "title": "Exam Archive",
+      "description": "Past exam papers for history and style guides",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "year": { "type": "string" },
+        "session": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subjectId", "year", "fileUrl"]
+    },
+    "VectorChunk": {
+      "title": "Vector Chunk",
+      "description": "A single chunk of embedded text for RAG search",
+      "type": "object",
+      "properties": {
+        "materialId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "content": { "type": "string" },
+        "embedding": { "type": "array", "items": { "type": "number" } },
+        "order": { "type": "number" }
+      },
+      "required": ["materialId", "content", "embedding"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "User", "description": "User profiles" },
+    "grades": { "schema": "Grade", "description": "Educational grades" },
+    "subjects": { "schema": "Subject", "description": "Subjects per grade" },
+    "lessons": { "schema": "Lesson", "description": "Course lessons" },
+    "quizzes": { "schema": "Quiz", "description": "Lesson-specific quizzes" },
+    "enrollments": { "schema": "Enrollment", "description": "Student subject tracking" },
+    "exams": { "schema": "Exam", "description": "National style exams" },
+    "studyPlans": { "schema": "StudyPlan", "description": "Personalized study schedules" },
+    "referenceMaterials": { "schema": "ReferenceMaterial", "description": "Curriculum materials for RAG" },
+    "examArchives": { "schema": "ExamArchive", "description": "Past ministerial exam papers" },
+    "vectorChunks": { "schema": "VectorChunk", "description": "Embedded text chunks for search" }
+  }
+}
